@@ -31,6 +31,15 @@ if (!$koneksi){
 }
 ```
 ---
+## Struktur Folder
+```text
+proyek-siswa/
+├── config/             
+├── controllers/        
+├── models/             
+├── views/              
+└── index.php           
+```
 ## Workflow
 ![alt text](workflow.png)
 ---
