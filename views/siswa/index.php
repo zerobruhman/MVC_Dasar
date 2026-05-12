@@ -34,6 +34,17 @@ require_once "controllers/SiswaController.php"
         .form-section {
             flex: 1; /* Lebar fleksibel */
         }
+        .btn-hapus {
+            color: #e74c3c;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn-hapus:hover {
+            background-color: #fff5f5;
+            text-decoration: underline;
+        }
 
         input {
             width: 100%;
@@ -110,6 +121,7 @@ require_once "controllers/SiswaController.php"
                 <tr>
                     <th>Nama</th>
                     <th>Umur</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -118,7 +130,12 @@ require_once "controllers/SiswaController.php"
                     <td><?= htmlspecialchars($row['nama']) ?></td>
                     <td><?= $row['umur'] ?> Tahun</td>
                     <td>
-                        <button>Hapus</button>
+                        <a href="?hapus=<?= $row['id'] ?>" 
+                        class="btn-hapus"
+                        onclick="return confirm('Yakin ingin menghapus data ini?')" 
+                        style="color: red; text-decoration: none; font-weight: bold;">
+                        Hapus
+                        </a>
                     </td>
                 </tr>
                 <?php endwhile; ?>

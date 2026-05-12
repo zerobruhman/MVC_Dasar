@@ -10,8 +10,17 @@ function ambilsemuaSiswa(){
 function buatSiswa($nama, $umur){
     global $koneksi;
 
-    $pernyataan = mysqli_prepare($koneksi, "INSERT INTO Siswa (nama, umur) VALUES(?, ?)");
-    mysqli_stmt_bind_param($pernyataan, "si", $nama, $umur);
-    mysqli_stmt_execute($pernyataan);
+    $pernyataan = $koneksi->prepare("INSERT INTO Siswa (nama, umur) VALUES(?, ?)");
+    $pernyataan->bind_param("si", $nama, $umur);
+    $pernyataan->execute();
+    $pernyataan->close();
+}
+function hapusSiswa($id) {
+    global $koneksi;
+
+    $pernyataan = $koneksi->prepare("DELETE FROM Siswa WHERE id = ?");
+    $pernyataan->bind_param("i", $id);
+    $pernyataan->execute();
+    $pernyataan->close();
 }
 ?>
