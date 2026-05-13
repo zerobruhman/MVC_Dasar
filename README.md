@@ -43,5 +43,5 @@ proyek-siswa/
 ## Workflow
 ![alt text](workflow.png)
 ---
-## Website
+## Tampilan Website
 ![alt text](website.png)
